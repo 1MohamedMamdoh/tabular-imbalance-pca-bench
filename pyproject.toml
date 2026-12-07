@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "imb-pca-bench"
+version = "0.1.0"
+description = "Modular benchmarking suite for high-dimensional, imbalanced tabular classification with leak-free preprocessing and PCA."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [
+  { name = "imb-pca-bench contributors" }
+]
+keywords = [
+  "machine-learning",
+  "tabular-data",
+  "imbalanced-classification",
+  "pca",
+  "benchmarking",
+  "arrhythmia"
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence"
+]
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "matplotlib>=3.7",
+  "seaborn>=0.12"
+]
+
+[project.optional-dependencies]
+smote = ["imbalanced-learn>=0.11"]
+dev = ["pytest>=7.4", "ruff>=0.1"]
+notebook = ["jupyter>=1.0", "ipykernel>=6.25"]
+all = ["imb-pca-bench[smote,dev,notebook]"]
+
+[project.scripts]
+imb-pca-bench = "imb_pca_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"

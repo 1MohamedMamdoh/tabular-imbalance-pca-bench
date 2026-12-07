@@ -1,0 +1,2 @@
+[console_scripts]
+imb-pca-bench = imb_pca_bench.cli:main
